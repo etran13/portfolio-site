@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hello World</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap">
+
+<style>
+  :root {
+    color-scheme: light;
+    --page: #e9eeea;
+    --ink: #14213d;
+    --a: #2f4fd8;
+    --a-text: #ffffff;
+    --b: #ffc233;
+    --b-text: #14213d;
+    --size: min(230px, 54vw);
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { color-scheme: dark; --page: #151a2b; --ink: #e9eeea; }
+  }
+  :root[data-theme="dark"] { color-scheme: dark; --page: #151a2b; --ink: #e9eeea; }
+
+  html, body, #root { height: 100%; margin: 0; }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  .home {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+  /* B starts 65% of a square away from A, so their corners overlap */
+  .stage {
+    position: relative;
+    width: calc(var(--size) * 1.65);
+    height: calc(var(--size) * 1.65);
+  }
+  .square {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    border: 0;
+    border-radius: 6px;
+    font: 12 "Bricolage Grotesque", system-ui, sans-serif;
+    cursor: pointer;
+    z-index: 1;
+    transition: box-shadow 0.2s;
+  }
+  .square.a { top: 0; left: 0; background: var(--a); color: var(--a-text); }
+  .square.b { right: 0; bottom: 0; background: var(--b); color: var(--b-text); }
+  .square.top { z-index: 2; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
+  .square:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+  p { margin: 0; font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { .square { transition: none; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+  const { useState } = React;
+
+  const squares = [
+    { id: "a", label: "Hi there! I’m Ellie, a recent Computer Science graduate from DePaul University with a foundation in Python and Java. I’m passionate about improving people’s lives through software and automating repetitive tasks. I’m seeking entry-level Software Engineer and Software Testing roles." },
+    { id: "b", label: "www.linkedin.com/in/et-developer" },
+  ];
+
+  function App() {
+    // Which square is in front. A starts on top.
+    const [topId, setTopId] = useState("a");
+
+    return (
+      <main className="home">
+        <div className="stage">
+          {squares.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              className={`square ${id} ${topId === id ? "top" : ""}`}
+              aria-pressed={topId === id}
+              onClick={() => setTopId(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <p>Click the square in back to bring it forward.</p>
+      </main>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
